@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 Interactive Workbook: Connections & Heroes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #2196F3, #4CAF50);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f5f5f5;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 1em;
+            transition: all 0.3s;
+            white-space: nowrap;
+            color: #666;
+        }
+
+        .tab:hover {
+            background: #e0e0e0;
+        }
+
+        .tab.active {
+            background: white;
+            color: #2196F3;
+            border-bottom: 3px solid #2196F3;
+        }
+
+        .content {
+            padding: 30px;
+            min-height: 600px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .exercise-box {
+            background: #f8f9fa;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .question {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .question h4 {
+            color: #2196F3;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+            margin: 5px 0;
+        }
+
+        input[type="text"]:focus, textarea:focus, select:focus {
+            border-color: #2196F3;
+            outline: none;
+        }
+
+        .btn {
+            background: #2196F3;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1976D2;
+        }
+
+        .btn.secondary {
+            background: #4CAF50;
+        }
+
+        .btn.secondary:hover {
+            background: #45a049;
+        }
+
+        .timer {
+            background: #FF5722;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #4CAF50, #2196F3);
+            height: 20px;
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 10px;
+        }
+
+        /* JEOPARDY STYLES */
+        .jeopardy-controls {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .current-team {
+            font-weight: bold;
+            color: #4169E1;
+            font-size: 1.2em;
+        }
+
+        .jeopardy-cell {
+            background: #4169E1;
+            color: #FFD700;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            border: 2px solid #FFD700;
+            transition: all 0.3s;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .jeopardy-cell:hover {
+            background: #FFD700;
+            color: #000080;
+            transform: scale(1.05);
+        }
+
+        .jeopardy-cell.used {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .jeopardy-cell.used:hover {
+            background: #333;
+            color: #666;
+            transform: none;
+        }
+
+        .question-display {
+            background: #000080;
+            color: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: center;
+            border: 3px solid #FFD700;
+            display: none;
+        }
+
+        .question-content h2 {
+            font-size: 2.5em;
+            margin: 20px 0;
+            color: #FFD700;
+        }
+
+        .question-content h3 {
+            color: #FFD700;
+        }
+
+        .scoreboard {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #4169E1;
+        }
+
+        .teams-score {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .team-score {
+            background: #4169E1;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .bio-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #4CAF50;
+        }
+
+        .bio-header {
+            color: #2196F3;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .vocabulary-highlight {
+            background: yellow;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .listening-text {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #dee2e6;
+        }
+
+        .timestamp {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checklist li:hover {
+            background: #e8f5e8;
+        }
+
+        .checklist li.completed {
+            background: #d4edda;
+            text-decoration: line-through;
+            color: #6c757d;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .jeopardy-cell {
+                font-size: 1.4em;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 Connections & Heroes</h1>
+            <p>Interactive B2 Workbook - 90 Minutes of Learning</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="openTab(event, 'vocabulary')">🎯 Jeopardy Game</button>
+            <button class="tab" onclick="openTab(event, 'listening')">🎧 Listening: TED Talk</button>
+            <button class="tab" onclick="openTab(event, 'reading')">📖 Reading: Success Stories</button>
+            <button class="tab" onclick="openTab(event, 'grammar')">✏️ Grammar Practice</button>
+            <button class="tab" onclick="openTab(event, 'speaking')">🗣️ Speaking Activities</button>
+            <button class="tab" onclick="openTab(event, 'assessment')">⭐ Assessment</button>
+        </div>
+
+        <!-- JEOPARDY TAB -->
+        <div id="vocabulary" class="content tab-content active">
+            <h2>🎯 VOCABULARY JEOPARDY GAME</h2>
+            
+            <div class="exercise-box" style="background: #e3f2fd;">
+                <h3>🎮 Game Instructions (15 minutes)</h3>
+                <p><strong>Setup:</strong></p>
+                <ul>
+                    <li>Divide class into 3-4 teams</li>
+                    <li>Teams take turns choosing category and point value</li>
+                    <li>Teacher reads the "clue" - teams must respond with "What is...?" or "Who is...?"</li>
+                    <li>30 seconds per question</li>
+                    <li>Correct answer = +points, Wrong answer = -points</li>
+                </ul>
+            </div>
+            
+            <div class="timer" id="vocabTimer">⏰ Game Time: 15:00</div>
+            
+            <div class="jeopardy-controls">
+                <button class="btn" onclick="resetGame()">🔄 New Game</button>
+                <button class="btn secondary" onclick="nextTeam()">➡️ Next Team</button>
+                <div class="current-team">Current Team: <span id="currentTeam">Team 1</span></div>
+            </div>
+
+            <!-- JEOPARDY BOARD -->
+            <div style="background: #000080; border-radius: 10px; padding: 20px; margin: 20px 0; color: white;">
+                
+                <!-- CATEGORIES HEADER -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px;">
+                    <div style="background: #4169E1; padding: 15px; text-align: center; font-weight: bold; font-size: 1.3em; border-radius: 5px; border: 2px solid #FFD700; color: white;">
+                        EMOTIONS
+                    </div>
+                    <div style="background: #4169E1; padding: 15px; text-align: center; font-weight: bold; font-size: 1.3em; border-radius: 5px; border: 2px solid #FFD700; color: white;">
+                        PERSONALITY
+                    </div>
+                    <div style="background: #4169E1; padding: 15px; text-align: center; font-weight: bold; font-size: 1.3em; border-radius: 5px; border: 2px solid #FFD700; color: white;">
+                        SUCCESS
+                    </div>
+                    <div style="background: #4169E1; padding: 15px; text-align: center; font-weight: bold; font-size: 1.3em; border-radius: 5px; border: 2px solid #FFD700; color: white;">
+                        GRAMMAR
+                    </div>
+                </div>
+                
+                <!-- 100 POINTS -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px;">
+                    <div class="jeopardy-cell" onclick="selectQuestion('emotions', 100, 'Extremely shocked and upset')" id="e100">100</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('personality', 100, 'Always supporting friends and family')" id="p100">100</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('success', 100, 'A major discovery or development')" id="s100">100</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('grammar', 100, 'I ____ (work) here for five years')" id="g100">100</div>
+                </div>
+                
+                <!-- 200 POINTS -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px;">
+                    <div class="jeopardy-cell" onclick="selectQuestion('emotions', 200, 'Very excited and pleased')" id="e200">200</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('personality', 200, 'Thinking you are better than others')" id="p200">200</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('success', 200, 'The moment when everything changes')" id="s200">200</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('grammar', 200, 'When I arrived, she ____ (cook) dinner')" id="g200">200</div>
+                </div>
+                
+                <!-- 300 POINTS -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px;">
+                    <div class="jeopardy-cell" onclick="selectQuestion('emotions', 300, 'Unable to speak from shock')" id="e300">300</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('personality', 300, 'Refusing to change your opinion')" id="p300">300</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('success', 300, 'Ability to recover from difficulties')" id="s300">300</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('grammar', 300, 'Could you tell me where ____ (be) the station?')" id="g300">300</div>
+                </div>
+                
+                <!-- 400 POINTS -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px;">
+                    <div class="jeopardy-cell" onclick="selectQuestion('emotions', 400, 'Happy that worry or pain has ended')" id="e400">400</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('personality', 400, 'Only thinking about yourself')" id="p400">400</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('success', 400, 'Received from parents through genes')" id="s400">400</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('grammar', 400, 'She told me she ____ (finish) the project')" id="g400">400</div>
+                </div>
+                
+                <!-- 500 POINTS -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px;">
+                    <div class="jeopardy-cell" onclick="selectQuestion('emotions', 500, 'Feeling annoyed because you cannot achieve what you want')" id="e500">500</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('personality', 500, 'Practical and realistic')" id="p500">500</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('success', 500, 'Being genuine and true to yourself')" id="s500">500</div>
+                    <div class="jeopardy-cell" onclick="selectQuestion('grammar', 500, 'I wish I ____ (study) harder when I was young')" id="g500">500</div>
+                </div>
+            </div>
+
+            <!-- QUESTION DISPLAY -->
+            <div class="question-display" id="questionDisplay">
+                <div class="question-content">
+                    <h3>Category: <span id="questionCategory"></span></h3>
+                    <h2 id="questionText"></h2>
+                    <p style="font-size: 1.5em;">Points: <span id="questionPoints"></span></p>
+                    <button class="btn" onclick="showAnswer()" style="font-size: 1.2em; padding: 15px 30px;">Show Answer</button>
+                    <div id="answerDisplay" style="display: none; margin-top: 20px; padding: 20px; background: #FFD700; color: #000080; border-radius: 8px;">
+                        <h3 style="color: #000080; font-size: 1.5em; margin-bottom: 15px;">Correct Answer:</h3>
+                        <p id="correctAnswer" style="color: #000080; font-size: 1.8em; font-weight: bold; margin-bottom: 20px; text-align: center;">Loading...</p>
+                        <div style="text-align: center;">
+                            <button class="btn secondary" onclick="correctAnswer()" style="margin: 10px; font-size: 1.2em;">✅ Correct</button>
+                            <button class="btn" onclick="wrongAnswer()" style="margin: 10px; font-size: 1.2em;">❌ Wrong</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCOREBOARD -->
+            <div class="scoreboard">
+                <h3>🏆 SCOREBOARD</h3>
+                <div class="teams-score">
+                    <div class="team-score">Team 1: <span id="team1Score">0</span></div>
+                    <div class="team-score">Team 2: <span id="team2Score">0</span></div>
+                    <div class="team-score">Team 3: <span id="team3Score">0</span></div>
+                    <div class="team-score">Team 4: <span id="team4Score">0</span></div>
+                </div>
+            </div>
+
+            <!-- ANSWER KEY -->
+            <div class="exercise-box">
+                <h3>📋 Answer Key (Teacher Reference)</h3>
+                <div id="answerKey" style="display: none; background: #fff; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <h4>EMOTIONS:</h4>
+                    <p>100: What is devastated? | 200: What is thrilled? | 300: What is stunned? | 400: What is relieved? | 500: What is frustrated?</p>
+                    <h4>PERSONALITY:</h4>
+                    <p>100: What is loyal? | 200: What is arrogant? | 300: What is stubborn? | 400: What is self-centred? | 500: What is down-to-earth?</p>
+                    <h4>SUCCESS:</h4>
+                    <p>100: What is breakthrough? | 200: What is turning point? | 300: What is resilience? | 400: What is inherited? | 500: What is authenticity?</p>
+                    <h4>GRAMMAR:</h4>
+                    <p>100: have worked/have been working | 200: was cooking | 300: the station is | 400: had finished | 500: had studied</p>
+                </div>
+                <button class="btn" onclick="toggleAnswerKey()">👁️ Show/Hide Answer Key</button>
+            </div>
+        </div>
+
+        <!-- LISTENING TAB -->
+        <div id="listening" class="content tab-content">
+            <h2>🎧 Listening: Mark Bezos TED Talk</h2>
+            <p><strong>Video:</strong> "A life lesson from a volunteer firefighter" (3:49)</p>
+            
+            <div class="exercise-box">
+                <h3>Pre-listening: Prediction</h3>
+                <div class="question">
+                    <h4>1. What do you think a volunteer firefighter does?</h4>
+                    <textarea placeholder="Write your ideas here..." rows="3"></textarea>
+                </div>
+                <div class="question">
+                    <h4>2. What might be surprising about a "heroic" act?</h4>
+                    <textarea placeholder="Your prediction..." rows="2"></textarea>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h3>While Listening: Key Information</h3>
+                <div class="question">
+                    <h4>3. What are Mark's two jobs?</h4>
+                    <p>a) _____________________ b) _____________________</p>
+                    <input type="text" placeholder="Job 1">
+                    <input type="text" placeholder="Job 2">
+                </div>
+                
+                <div class="question">
+                    <h4>4. What did the other volunteer save?</h4>
+                    <select>
+                        <option value="">Choose...</option>
+                        <option value="cat">A cat</option>
+                        <option value="dog">A dog</option>
+                        <option value="child">A child</option>
+                        <option value="documents">Important documents</option>
+                    </select>
+                </div>
+                
+                <div class="question">
+                    <h4>5. What was Mark asked to get?</h4>
+                    <input type="text" placeholder="What did Mark have to rescue?">
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h3>Post-listening: Comprehension & Vocabulary</h3>
+                <div class="question">
+                    <h4>6. How did Mark feel about his mission? Find the words he uses:</h4>
+                    <textarea placeholder="Quote Mark's exact feelings..." rows="2"></textarea>
+                </div>
+                
+                <div class="question">
+                    <h4>7. What was the homeowner's reaction in her thank-you letter?</h4>
+                    <textarea placeholder="What did she appreciate most?" rows="3"></textarea>
+                </div>
+                
+                <div class="question">
+                    <h4>8. What's Mark's main message? Complete: "Don't wait..."</h4>
+                    <textarea placeholder="Finish his advice..." rows="2"></textarea>
+                </div>
+            </div>
+
+            <h3>📝 TED Talk Script (Reference)</h3>
+            <div class="listening-text">
+                <p><span class="timestamp">0:15</span> Back in New York, I am the head of development for a non-profit called Robin Hood.</p>
+                <p><span class="timestamp">0:20</span> When I'm not fighting poverty, I'm fighting fires as the assistant captain of a volunteer fire company.</p>
+                <p><span class="timestamp">0:25</span> Now in our town, where the volunteers supplement a highly skilled career staff, you have to get to the fire scene pretty early to get in on any action.</p>
+                <p><span class="timestamp">0:34</span> I remember my first fire. I was the second volunteer on the scene, so there was a pretty good chance I was going to get in.</p>
+                <p><span class="timestamp">0:41</span> But still it was a real footrace against the other volunteers to get to the captain in charge to find out what our assignments would be.</p>
+                <p><span class="timestamp">0:47</span> When I found the captain, he was having a very engaging conversation with the homeowner, who was surely having one of the worst days of her life.</p>
+                <p><span class="timestamp">0:57</span> Here it was, the middle of the night, she was standing outside in the pouring rain, under an umbrella, in her pajamas, barefoot, while her house was in flames.</p>
+                <p><span class="timestamp">1:08</span> The other volunteer who had arrived just before me -- let's call him <span class="vocabulary-highlight">Lex Luther</span> -- got to the captain first and was asked to go inside and save the homeowner's dog.</p>
+                <p><span class="timestamp">1:23</span> The dog! I was <span class="vocabulary-highlight">stunned with jealousy</span>.</p>
+                <p><span class="timestamp">1:37</span> Well, I was next. The captain waved me over. He said, "Bezos, I need you to go into the house. I need you to go upstairs, past the fire, and I need you to get this woman a pair of shoes."</p>
+                <p><span class="timestamp">2:12</span> Now I know what you're thinking, but I'm no hero.</p>
+                <p><span class="timestamp">2:42</span> The act of kindness she noted above all others: someone had even gotten her a pair of shoes.</p>
+                <p><span class="timestamp">3:03</span> And you know what I've learned? They all matter.</p>
+                <p><span class="timestamp">3:17</span> I would offer this reminder: <span class="vocabulary-highlight">don't wait</span>.</p>
+                <p><span class="timestamp">3:19</span> Don't wait until you make your first million to make a difference in somebody's life.</p>
+                <p><span class="timestamp">3:27</span> Serve food at a soup kitchen. Clean up a neighborhood park. Be a mentor.</p>
+                <p><span class="timestamp">3:39</span> So get in the game. <span class="vocabulary-highlight">Save the shoes</span>.</p>
+            </div>
+        </div>
+
+        <!-- READING TAB -->
+        <div id="reading" class="content tab-content">
+            <h2>📖 Reading: Success Stories Analysis</h2>
+            <p><strong>Instructions:</strong> Read the biographies and complete the analysis activities.</p>
+            
+            <div class="timer" id="readingTimer">Time: 20:00</div>
+
+            <div class="bio-card">
+                <div class="bio-header">🎭 Oprah Winfrey - Media & Philanthropy</div>
+                <p>Oprah Winfrey was born into <span class="vocabulary-highlight">poverty</span> in rural Mississippi in 1954. Her childhood was marked by abuse and <span class="vocabulary-highlight">instability</span> – she lived with her grandmother, then her mother, facing neglect and trauma. Despite these challenges, Oprah showed early signs of intelligence and <span class="vocabulary-highlight">charisma</span>. Her grandmother taught her to read before age three, and she often performed speeches at church.</p>
+                
+                <p>At 14, Oprah moved to live with her father in Tennessee. This became a major <span class="vocabulary-highlight">turning point</span>. Her father emphasized education and discipline, creating structure in her chaotic life. Oprah excelled in school, won a scholarship to Tennessee State University, and began working in radio during her teens.</p>
+                
+                <p>Her <span class="vocabulary-highlight">breakthrough</span> came when she moved to Chicago to host a morning talk show. Her natural empathy, <span class="vocabulary-highlight">authenticity</span>, and ability to connect with people transformed the show into "The Oprah Winfrey Show," which ran for 25 years. She became one of the most influential media personalities in history.</p>
+                
+                <p>Today, Oprah is a billionaire philanthropist who has donated hundreds of millions to education. Her success stems from her ability to turn personal pain into empathy for others, combined with <span class="vocabulary-highlight">inherited traits</span> like charisma and intelligence, plus the discipline instilled by her father.</p>
+            </div>
+
+            <div class="bio-card">
+                <div class="bio-header">🚀 Elon Musk - Technology & Business</div>
+                <p>Elon Musk was born in South Africa in 1971 to an engineer father and model mother. As a child, he was introverted and bullied at school, often escaping into books and technology. His parents divorced when he was young, creating family <span class="vocabulary-highlight">instability</span>. However, Musk showed <span class="vocabulary-highlight">exceptional</span> intellectual curiosity – he taught himself computer programming at age 12 and sold his first software for $500.</p>
+                
+                <p>His entrepreneurial spirit seemed partly <span class="vocabulary-highlight">inherited</span>; his grandfather was an adventurous pilot who flew across continents. His mother instilled <span class="vocabulary-highlight">determination</span> and <span class="vocabulary-highlight">resilience</span>. At 17, Musk moved to Canada alone, working odd jobs while studying. He later transferred to the University of Pennsylvania.</p>
+                
+                <p>The <span class="vocabulary-highlight">turning point</span> came when he dropped out of Stanford after two days to start his first company, Zip2, during the internet boom. Despite initial struggles and sleeping in his office, he sold the company for $300 million at age 28.</p>
+                
+                <p>Musk's subsequent ventures – PayPal, Tesla, SpaceX – all faced near-bankruptcy moments. His success comes from combining <span class="vocabulary-highlight">inherited traits</span> (high intelligence, risk-taking nature) with <span class="vocabulary-highlight">developed skills</span> (relentless work ethic, ability to learn quickly, and vision for the future). His willingness to risk everything repeatedly has led to revolutionary advances in electric vehicles and space exploration.</p>
+            </div>
+
+            <div class="bio-card">
+                <div class="bio-header">📚 Malala Yousafzai - Education Activism</div>
+                <p>Malala Yousafzai was born in Pakistan's Swat Valley in 1997 to educator parents. Her father, Ziauddin, ran schools and was a passionate advocate for education rights – especially for girls. This family <span class="vocabulary-highlight">environment</span> shaped Malala's worldview from an early age. Her father's courage in speaking out against injustice became a <span class="vocabulary-highlight">role model</span> for her own activism.</p>
+                
+                <p>When the Taliban took control of her region and banned girls' education, 11-year-old Malala began speaking publicly about education rights. Her father's <span class="vocabulary-highlight">influence</span> was crucial here – he had taught her to value learning and speak fearlessly. She started blogging for the BBC about life under Taliban rule, showing remarkable maturity and bravery.</p>
+                
+                <p>The <span class="vocabulary-highlight">turning point</span> came in 2012 when she was shot by a Taliban gunman on her school bus. This assassination attempt, intended to silence her, instead amplified her voice globally. During her recovery in England, she continued her advocacy with even greater <span class="vocabulary-highlight">determination</span>.</p>
+                
+                <p>At 17, Malala became the youngest Nobel Prize laureate in history. Her success combines <span class="vocabulary-highlight">inherited traits</span> from her father (courage, passion for education, speaking ability) with her own <span class="vocabulary-highlight">developed resilience</span> and wisdom. Her family's support and her personal determination to transform trauma into purpose have made her a global symbol of the power of education.</p>
+            </div>
+
+            <div class="exercise-box">
+                <h3>📊 Biography Analysis</h3>
+                <div class="question">
+                    <h4>1. Challenges Identification: List the main challenges each person faced</h4>
+                    <table style="width: 100%; border-collapse: collapse; margin: 10px 0;">
+                        <tr style="background: #f8f9fa;">
+                            <th style="padding: 10px; border: 1px solid #dee2e6;">Person</th>
+                            <th style="padding: 10px; border: 1px solid #dee2e6;">Main Challenges</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #dee2e6;">Oprah</td>
+                            <td style="padding: 10px; border: 1px solid #dee2e6;"><input type="text" placeholder="List her challenges..."></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #dee2e6;">Elon</td>
+                            <td style="padding: 10px; border: 1px solid #dee2e6;"><input type="text" placeholder="List his challenges..."></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #dee2e6;">Malala</td>
+                            <td style="padding: 10px; border: 1px solid #dee2e6;"><input type="text" placeholder="List her challenges..."></td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="question">
+                    <h4>2. Critical Thinking: Nature vs Nurture</h4>
+                    <p>For each person, estimate what percentage of their success comes from inherited traits vs developed skills:</p>
+                    <p><strong>Oprah:</strong> <input type="range" min="0" max="100" value="50" id="oprahSlider" oninput="updateSliderValue('oprah')"> <span id="oprahValue">50% inherited / 50% developed</span></p>
+                    <p><strong>Elon:</strong> <input type="range" min="0" max="100" value="50" id="elonSlider" oninput="updateSliderValue('elon')"> <span id="elonValue">50% inherited / 50% developed</span></p>
+                    <p><strong>Malala:</strong> <input type="range" min="0" max="100" value="50" id="malalaSlider" oninput="updateSliderValue('malala')"> <span id="malalaValue">50% inherited / 50% developed</span></p>
+                </div>
+                
+                <div class="question">
+                    <h4>3. Common Success Factors</h4>
+                    <p>What personality traits do all three people share?</p>
+                    <textarea placeholder="List the common traits you identified..." rows="4"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRAMMAR TAB -->
+        <div id="grammar" class="content tab-content">
+            <h2>✏️ Grammar Practice: Tenses & Question Forms</h2>
+            
+            <div class="exercise-box">
+                <h3>⏰ Tense Review: Past Simple vs Present Perfect vs Past Continuous</h3>
+                <div class="question">
+                    <h4>1. Complete Mark Bezos's story with the correct tense:</h4>
+                    <p>When I <input type="text" placeholder="find" style="width: 100px;"> (find) the captain, he <input type="text" placeholder="have" style="width: 100px;"> (have) a conversation with the homeowner. She <input type="text" placeholder="stand" style="width: 100px;"> (stand) outside in her pajamas while her house <input type="text" placeholder="burn" style="width: 100px;"> (burn).</p>
+                    <p>I <input type="text" placeholder="always/want" style="width: 120px;"> (always/want) to be a hero, but this <input type="text" placeholder="not be" style="width: 100px;"> (not be) what I <input type="text" placeholder="expect" style="width: 100px;"> (expect).</p>
+                </div>
+                
+                <div class="question">
+                    <h4>2. Success Stories: Choose the correct form</h4>
+                    <div>
+                        <p>Oprah <select><option>has overcome</option><option>overcame</option><option>was overcoming</option></select> many challenges in her life.</p>
+                        <p>When she <select><option>moved</option><option>was moving</option><option>has moved</option></select> to Chicago, her career <select><option>changed</option><option>was changing</option><option>has changed</option></select> completely.</p>
+                        <p>Malala <select><option>fights</option><option>has been fighting</option><option>fought</option></select> for education rights since she was 11 years old.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-box">
+                <h3>❓ Question Formation Practice</h3>
+                <div class="question">
+                    <h4>3. Transform these statements into questions:</h4>
+                    <p><strong>Statement:</strong> Mark works for Robin Hood.</p>
+                    <p><strong>Question:</strong> <input type="text" placeholder="Where does Mark work?" style="width: 300px;"></p>
+                    
+                    <p><strong>Statement:</strong> The homeowner was standing outside in the rain.</p>
+                    <p><strong>Question:</strong> <input type="text" placeholder="Why was the homeowner...?" style="width: 300px;"></p>
+                    
+                    <p><strong>Statement:</strong> Oprah's father emphasized education.</p>
+                    <p><strong>Question:</strong> <input type="text" placeholder="What did Oprah's father...?" style="width: 300px;"></p>
+                </div>
+                
+                <div class="question">
+                    <h4>4. Indirect Questions: Make these questions more polite</h4>
+                    <p><strong>Direct:</strong> How old are you?</p>
+                    <p><strong>Indirect:</strong> <input type="text" placeholder="Could you tell me how old you are?" style="width: 400px;"></p>
+                    
+                    <p><strong>Direct:</strong> What makes someone heroic?</p>
+                    <p><strong>Indirect:</strong> <input type="text" placeholder="I'd like to know what..." style="width: 400px;"></p>
+                </div>
+            </div>
+            
+            <div class="exercise-box">
+                <h3>👥 Personality Adjectives: Forms & Usage</h3>
+                <div class="question">
+                    <h4>5. Complete with the correct form (-ed/-ing, noun forms):</h4>
+                    <p>Mark was <input type="text" placeholder="stun___" style="width: 100px;"> by his assignment, but the homeowner was <input type="text" placeholder="grat___" style="width: 100px;"> for his help.</p>
+                    <p>Oprah's <input type="text" placeholder="determin___" style="width: 120px;"> (determine) helped her overcome <input type="text" placeholder="advers___" style="width: 100px;"> (adverse).</p>
+                    <p>Malala's <input type="text" placeholder="courag___" style="width: 100px;"> (courage) speech was truly <input type="text" placeholder="inspir___" style="width: 100px;"> (inspire).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPEAKING TAB -->
+        <div id="speaking" class="content tab-content">
+            <h2>🗣️ Speaking Activities</h2>
+            
+            <div class="exercise-box">
+                <h3>🎤 Activity 1: Hero Interview (10 minutes)</h3>
+                <p><strong>Instructions:</strong> Work in pairs. Student A interviews Student B about personal heroes.</p>
+                <div class="question">
+                    <h4>Interview Questions (Student A asks):</h4>
+                    <ul class="checklist">
+                        <li onclick="toggleComplete(this)">Who is your personal hero and why?</li>
+                        <li onclick="toggleComplete(this)">What challenges has this person overcome?</li>
+                        <li onclick="toggleComplete(this)">Which personality traits make them special?</li>
+                        <li onclick="toggleComplete(this)">How has this person influenced your life?</li>
+                        <li onclick="toggleComplete(this)">Do you think heroes are born or made? Explain.</li>
+                    </ul>
+                </div>
+                
+                <div class="question">
+                    <h4>Useful Language:</h4>
+                    <p><strong>Describing personality:</strong> determined, resilient, charismatic, empathetic, courageous</p>
+                    <p><strong>Talking about influence:</strong> has inspired me to..., made me realize that..., taught me the importance of...</p>
+                    <p><strong>Expressing opinions:</strong> I believe that..., In my opinion..., What strikes me most is...</p>
+                </div>
+            </div>
+            
+            <div class="exercise-box">
+                <h3>💭 Activity 2: Small Acts vs Big Gestures Debate (15 minutes)</h3>
+                <p><strong>Topic:</strong> "Small acts of kindness are more important than big heroic gestures"</p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <h4 style="color: #4CAF50;">Team A: AGREE</h4>
+                        <ul>
+                            <li>More people can do small acts</li>
+                            <li>Daily kindness builds community</li>
+                            <li>Mark Bezos example (shoes vs dog)</li>
+                            <li>Consistency matters more than drama</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: #f44336;">Team B: DISAGREE</h4>
+                        <ul>
+                            <li>Big acts inspire others</li>
+                            <li>Sometimes dramatic action is needed</li>
+                            <li>Heroes take real risks</li>
+                            <li>Major changes need major efforts</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h4>Debate Structure:</h4>
+                    <ol>
+                        <li><strong>Preparation (3 mins):</strong> Teams prepare arguments</li>
+                        <li><strong>Opening statements (4 mins):</strong> Each team presents main points</li>
+                        <li><strong>Rebuttals (6 mins):</strong> Teams respond to each other</li>
+                        <li><strong>Closing (2 mins):</strong> Final arguments</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="exercise-box">
+                <h3>🎯 Activity 3: Success Story Presentation (10 minutes)</h3>
+                <div class="question">
+                    <h4>Choose one biography and present a 2-minute analysis:</h4>
+                    <select id="bioChoice" onchange="updatePresentationGuide()">
+                        <option value="">Choose a person...</option>
+                        <option value="oprah">Oprah Winfrey</option>
+                        <option value="elon">Elon Musk</option>
+                        <option value="malala">Malala Yousafzai</option>
+                    </select>
+                </div>
+                
+                <div id="presentationGuide" class="question" style="display: none;">
+                    <h4>Presentation Structure:</h4>
+                    <div id="guideContent"></div>
+                </div>
+                
+                <div class="question">
+                    <h4>Assessment Criteria:</h4>
+                    <ul>
+                        <li>✅ Clear introduction and conclusion</li>
+                        <li>✅ Uses vocabulary from the unit</li>
+                        <li>✅ Discusses both challenges and success factors</li>
+                        <li>✅ Gives personal opinion with evidence</li>
+                        <li>✅ Good eye contact and clear pronunciation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ASSESSMENT TAB -->
+        <div id="assessment" class="content tab-content">
+            <h2>⭐ Assessment & Progress Check</h2>
+            
+            <div class="exercise-box">
+                <h3>📝 Quick Knowledge Check</h3>
+                <div class="question">
+                    <h4>1. Vocabulary Matching (5 points)</h4>
+                    <p>Match the words with their definitions:</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <p>a) resilience</p>
+                            <p>b) breakthrough</p>
+                            <p>c) inherited</p>
+                            <p>d) turning point</p>
+                            <p>e) authenticity</p>
+                        </div>
+                        <div>
+                            <select><option>Choose...</option><option>1. being genuine</option><option>2. received from parents</option><option>3. major success</option><option>4. ability to recover</option><option>5. moment of change</option></select><br>
+                            <select><option>Choose...</option><option>1. being genuine</option><option>2. received from parents</option><option>3. major success</option><option>4. ability to recover</option><option>5. moment of change</option></select><br>
+                            <select><option>Choose...</option><option>1. being genuine</option><option>2. received from parents</option><option>3. major success</option><option>4. ability to recover</option><option>5. moment of change</option></select><br>
+                            <select><option>Choose...</option><option>1. being genuine</option><option>2. received from parents</option><option>3. major success</option><option>4. ability to recover</option><option>5. moment of change</option></select><br>
+                            <select><option>Choose...</option><option>1. being genuine</option><option>2. received from parents</option><option>3. major success</option><option>4. ability to recover</option><option>5. moment of change</option></select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h4>2. Grammar Check (5 points)</h4>
+                    <p>Choose the correct option:</p>
+                    <p>Mark Bezos _____ as a volunteer firefighter for many years.</p>
+                    <label><input type="radio" name="q2" value="a"> a) works</label><br>
+                    <label><input type="radio" name="q2" value="b"> b) has been working</label><br>
+                    <label><input type="radio" name="q2" value="c"> c) was working</label>
+                    
+                    <p>When Oprah _____ to Chicago, her career _____.</p>
+                    <label><input type="radio" name="q2b" value="a"> a) moved / changed</label><br>
+                    <label><input type="radio" name="q2b" value="b"> b) was moving / was changing</label><br>
+                    <label><input type="radio" name="q2b" value="c"> c) has moved / has changed</label>
+                </div>
+                
+                <div class="question">
+                    <h4>3. Comprehension (5 points)</h4>
+                    <p>What was Mark Bezos's main message in his TED talk?</p>
+                    <textarea placeholder="Explain in your own words..." rows="3"></textarea>
+                </div>
+            </div>
+            
+            <div class="exercise-box">
+                <h3>🎯 Learning Objectives Checklist</h3>
+                <p>Check off what you can now do:</p>
+                <ul class="checklist">
+                    <li onclick="toggleComplete(this)">✅ Talk about personality traits and emotional reactions</li>
+                    <li onclick="toggleComplete(this)">✅ Describe challenges and success factors</li>
+                    <li onclick="toggleComplete(this)">✅ Use different tenses to tell life stories</li>
+                    <li onclick="toggleComplete(this)">✅ Form direct and indirect questions</li>
+                    <li onclick="toggleComplete(this)">✅ Discuss the role of family in personal development</li>
+                    <li onclick="toggleComplete(this)">✅ Express opinions about heroism and success</li>
+                    <li onclick="toggleComplete(this)">✅ Understand authentic English from TED talks</li>
+                    <li onclick="toggleComplete(this)">✅ Give presentations about influential people</li>
+                </ul>
+            </div>
+            
+            <div class="exercise-box">
+                <h3>🏠 Homework Options</h3>
+                <p>Choose one task for next lesson:</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
+                    <div style="border: 2px solid #4CAF50; padding: 15px; border-radius: 8px;">
+                        <h4>📝 Writing Task</h4>
+                        <p>Write a 200-word biography of someone who has influenced your life. Use vocabulary and grammar from this lesson.</p>
+                        <button class="btn secondary" onclick="alert('Task selected! Remember to use past tenses and personality vocabulary.')">Select This</button>
+                    </div>
+                    <div style="border: 2px solid #2196F3; padding: 15px; border-radius: 8px;">
+                        <h4>🎤 Speaking Task</h4>
+                        <p>Record a 3-minute presentation about a modern hero. Include their challenges, personality traits, and why they inspire you.</p>
+                        <button class="btn secondary" onclick="alert('Task selected! Practice using the success vocabulary we learned.')">Select This</button>
+                    </div>
+                    <div style="border: 2px solid #FF9800; padding: 15px; border-radius: 8px;">
+                        <h4>🔍 Research Task</h4>
+                        <p>Interview a family member about personality traits that "run in the family." Prepare to share your findings.</p>
+                        <button class="btn secondary" onclick="alert('Task selected! Use question forms we practiced today.')">Select This</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exercise-box">
+                <h3>📊 Final Score</h3>
+                <p>Complete all sections to see your progress:</p>
+                <div id="finalScore" style="font-size: 2em; text-align: center; margin: 20px 0; color: #4CAF50;">
+                    Score: --/15
+                </div>
+                <button class="btn" onclick="calculateFinalScore()">📈 Calculate My Score</button>
+                <button class="btn secondary" onclick="window.print()">🖨️ Print Certificate</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            updateProgress();
+        }
+
+        // Progress tracking
+        function updateProgress() {
+            const activeTab = document.querySelector('.tab.active').textContent;
+            const tabs = ['Jeopardy Game', 'Listening: TED Talk', 'Reading: Success Stories', 'Grammar Practice', 'Speaking Activities', 'Assessment'];
+            const currentIndex = tabs.findIndex(tab => activeTab.includes(tab.split(' ')[0]));
+            const progress = ((currentIndex + 1) / tabs.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Jeopardy Game Variables
+        let currentTeamIndex = 0;
+        let teams = ['Team 1', 'Team 2', 'Team 3', 'Team 4'];
+        let scores = [0, 0, 0, 0];
+        let currentQuestion = null;
+
+        // Jeopardy Answer Key
+        const answers = {
+            'emotions': {
+                100: 'What is devastated?',
+                200: 'What is thrilled?',
+                300: 'What is stunned?',
+                400: 'What is relieved?',
+                500: 'What is frustrated?'
+            },
+            'personality': {
+                100: 'What is loyal?',
+                200: 'What is arrogant?',
+                300: 'What is stubborn?',
+                400: 'What is self-centred?',
+                500: 'What is down-to-earth?'
+            },
+            'success': {
+                100: 'What is breakthrough?',
+                200: 'What is turning point?',
+                300: 'What is resilience?',
+                400: 'What is inherited?',
+                500: 'What is authenticity?'
+            },
+            'grammar': {
+                100: 'What is "have worked" or "have been working"?',
+                200: 'What is "was cooking"?',
+                300: 'What is "the station is"?',
+                400: 'What is "had finished"?',
+                500: 'What is "had studied"?'
+            }
+        };
+
+        function selectQuestion(category, points, questionText) {
+            const cellId = category.charAt(0) + points;
+            const cell = document.getElementById(cellId);
+            
+            if (cell.classList.contains('used')) {
+                return; // Question already used
+            }
+            
+            // Mark cell as used
+            cell.classList.add('used');
+            cell.textContent = '✓';
+            
+            // Store current question info
+            currentQuestion = {
+                category: category,
+                points: points,
+                answer: answers[category][points]
+            };
+            
+            // Show question display
+            document.getElementById('questionCategory').textContent = category.toUpperCase();
+            document.getElementById('questionText').textContent = questionText;
+            document.getElementById('questionPoints').textContent = points;
+            document.getElementById('questionDisplay').style.display = 'block';
+            document.getElementById('answerDisplay').style.display = 'none';
+        }
+
+        function showAnswer() {
+            if (!currentQuestion) {
+                alert('No question selected!');
+                return;
+            }
+            
+            console.log('Current question:', currentQuestion);
+            const answerText = currentQuestion.answer;
+            console.log('Answer text:', answerText);
+            
+            const answerElement = document.getElementById('correctAnswer');
+            const displayElement = document.getElementById('answerDisplay');
+            
+            if (answerElement && displayElement) {
+                answerElement.textContent = answerText;
+                displayElement.style.display = 'block';
+            } else {
+                alert('Error: Could not find answer display elements');
+            }
+        }
+
+        function correctAnswer() {
+            if (!currentQuestion) return;
+            
+            scores[currentTeamIndex] += currentQuestion.points;
+            updateScoreboard();
+            closeQuestion();
+        }
+
+        function wrongAnswer() {
+            if (!currentQuestion) return;
+            
+            scores[currentTeamIndex] -= currentQuestion.points;
+            updateScoreboard();
+            closeQuestion();
+        }
+
+        function closeQuestion() {
+            document.getElementById('questionDisplay').style.display = 'none';
+            currentQuestion = null;
+            nextTeam();
+        }
+
+        function nextTeam() {
+            currentTeamIndex = (currentTeamIndex + 1) % teams.length;
+            document.getElementById('currentTeam').textContent = teams[currentTeamIndex];
+        }
+
+        function updateScoreboard() {
+            for (let i = 0; i < teams.length; i++) {
+                document.getElementById(`team${i + 1}Score`).textContent = scores[i];
+            }
+        }
+
+        function resetGame() {
+            // Reset scores
+            scores = [0, 0, 0, 0];
+            currentTeamIndex = 0;
+            updateScoreboard();
+            document.getElementById('currentTeam').textContent = teams[0];
+            
+            // Reset all cells
+            const cells = document.querySelectorAll('.jeopardy-cell');
+            cells.forEach(cell => {
+                cell.classList.remove('used');
+            });
+            
+            // Reset cells to original values
+            document.getElementById('e100').textContent = '100';
+            document.getElementById('e200').textContent = '200';
+            document.getElementById('e300').textContent = '300';
+            document.getElementById('e400').textContent = '400';
+            document.getElementById('e500').textContent = '500';
+            document.getElementById('p100').textContent = '100';
+            document.getElementById('p200').textContent = '200';
+            document.getElementById('p300').textContent = '300';
+            document.getElementById('p400').textContent = '400';
+            document.getElementById('p500').textContent = '500';
+            document.getElementById('s100').textContent = '100';
+            document.getElementById('s200').textContent = '200';
+            document.getElementById('s300').textContent = '300';
+            document.getElementById('s400').textContent = '400';
+            document.getElementById('s500').textContent = '500';
+            document.getElementById('g100').textContent = '100';
+            document.getElementById('g200').textContent = '200';
+            document.getElementById('g300').textContent = '300';
+            document.getElementById('g400').textContent = '400';
+            document.getElementById('g500').textContent = '500';
+            
+            // Hide question display
+            document.getElementById('questionDisplay').style.display = 'none';
+        }
+
+        function toggleAnswerKey() {
+            const answerKey = document.getElementById('answerKey');
+            answerKey.style.display = answerKey.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Speaking activity functions
+        function toggleComplete(element) {
+            element.classList.toggle('completed');
+        }
+
+        function updatePresentationGuide() {
+            const choice = document.getElementById('bioChoice').value;
+            const guide = document.getElementById('presentationGuide');
+            const content = document.getElementById('guideContent');
+            
+            if (choice) {
+                guide.style.display = 'block';
+                const guides = {
+                    oprah: `
+                        <p><strong>1. Introduction (30 seconds):</strong> "Today I'll discuss Oprah Winfrey, who overcame incredible challenges..."</p>
+                        <p><strong>2. Challenges (45 seconds):</strong> Describe her childhood poverty, abuse, and instability</p>
+                        <p><strong>3. Success Factors (45 seconds):</strong> Her charisma, authenticity, father's influence</p>
+                        <p><strong>4. Personal Opinion (30 seconds):</strong> What impresses you most about her story</p>
+                    `,
+                    elon: `
+                        <p><strong>1. Introduction (30 seconds):</strong> "Elon Musk's journey shows how inherited traits and developed skills combine..."</p>
+                        <p><strong>2. Challenges (45 seconds):</strong> Bullying, family divorce, business near-bankruptcies</p>
+                        <p><strong>3. Success Factors (45 seconds):</strong> Intelligence, risk-taking, relentless work ethic</p>
+                        <p><strong>4. Personal Opinion (30 seconds):</strong> Your view on his approach to innovation</p>
+                    `,
+                    malala: `
+                        <p><strong>1. Introduction (30 seconds):</strong> "Malala's story demonstrates how family values shape character..."</p>
+                        <p><strong>2. Challenges (45 seconds):</strong> Taliban restrictions, assassination attempt, forced exile</p>
+                        <p><strong>3. Success Factors (45 seconds):</strong> Father's influence, courage, determination</p>
+                        <p><strong>4. Personal Opinion (30 seconds):</strong> What her example means for young people</p>
+                    `
+                };
+                content.innerHTML = guides[choice];
+            } else {
+                guide.style.display = 'none';
+            }
+        }
+
+        // Reading sliders
+        function updateSliderValue(person) {
+            const slider = document.getElementById(person + 'Slider');
+            const display = document.getElementById(person + 'Value');
+            const inherited = slider.value;
+            const developed = 100 - inherited;
+            display.textContent = `${inherited}% inherited / ${developed}% developed`;
+        }
+
+        // Assessment scoring
+        function calculateFinalScore() {
+            let score = 0;
+            
+            // Check vocabulary matching (simplified scoring)
+            const vocabSelects = document.querySelectorAll('#assessment select');
+            vocabSelects.forEach(select => {
+                if (select.value) score += 1;
+            });
+            
+            // Check grammar questions
+            const grammarRadios = document.querySelectorAll('#assessment input[type="radio"]:checked');
+            score += grammarRadios.length;
+            
+            // Check comprehension textarea
+            const comprehensionText = document.querySelector('#assessment textarea').value;
+            if (comprehensionText.trim().length > 20) score += 2;
+            
+            document.getElementById('finalScore').textContent = `Score: ${score}/15`;
+            
+            if (score >= 12) {
+                alert('🎉 Excellent work! You have mastered the lesson content!');
+            } else if (score >= 8) {
+                alert('👍 Good job! Review the areas you missed and try again.');
+            } else {
+                alert('📚 Keep practicing! Review the materials and try the exercises again.');
+            }
+        }
+
+        // Timer functions
+        let timers = {};
+        
+        function startTimer(element, minutes) {
+            let seconds = minutes * 60;
+            const timer = setInterval(() => {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                element.textContent = `⏰ Time: ${mins}:${secs.toString().padStart(2, '0')}`;
+                
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    element.textContent = "⏰ Time's up!";
+                    element.style.background = '#f44336';
+                }
+                seconds--;
+            }, 1000);
+            return timer;
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            
+            // Start timers for specific activities
+            const vocabTimer = document.getElementById('vocabTimer');
+            const readingTimer = document.getElementById('readingTimer');
+            
+            if (vocabTimer) timers.vocab = startTimer(vocabTimer, 15);
+            if (readingTimer) timers.reading = startTimer(readingTimer, 20);
+        });
+    </script>
+</body>
+</html>

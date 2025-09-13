@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1: Connections & Heroes - B2 English Course</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #2196F3, #4CAF50);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1em;
+            opacity: 0.8;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-text h2 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .welcome-text p {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .main-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .nav-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-color: #2196F3;
+        }
+
+        .nav-card.primary {
+            background: linear-gradient(45deg, #2196F3, #4CAF50);
+            color: white;
+        }
+
+        .nav-card.primary:hover {
+            border-color: white;
+        }
+
+        .nav-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .nav-card.primary h3 {
+            color: white;
+        }
+
+        .nav-card p {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .nav-card.primary p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .btn {
+            background: #2196F3;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background: #1976D2;
+        }
+
+        .btn.white {
+            background: white;
+            color: #2196F3;
+        }
+
+        .btn.white:hover {
+            background: #f5f5f5;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+        }
+
+        .progress-info {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .progress-info h3 {
+            color: #1976D2;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .main-nav {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Unit 1: Connections & Heroes</h1>
+            <p>Interactive B2 English Course Materials</p>
+            <p class="subtitle">90-Minute Complete Learning Experience</p>
+        </div>
+
+        <div class="content">
+            <div class="welcome-text">
+                <h2>Welcome to Unit 1</h2>
+                <p>Explore the fascinating world of human connections, heroism, and success stories. This unit combines vocabulary, grammar, listening, speaking, and reading activities in an engaging, interactive format designed for B2 level students.</p>
+            </div>
+
+            <div class="progress-info">
+                <h3>Course Overview</h3>
+                <p>Complete interactive workbook • TED Talk analysis • Success story biographies • Jeopardy vocabulary game</p>
+            </div>
+
+            <div class="main-nav">
+                <div class="nav-card primary" onclick="window.location.href='unit 1 final land hub.html'">
+                    <h3>🎯 Start Interactive Workbook</h3>
+                    <p>Access the full 90-minute lesson with Jeopardy game, TED Talk activities, reading exercises, grammar practice, and speaking tasks.</p>
+                    <a href="unit 1 final land hub.html" class="btn white">Launch Workbook</a>
+                </div>
+
+                <div class="nav-card">
+                    <h3>📋 Teacher Resources</h3>
+                    <p>Lesson plans, answer keys, timing guides, and classroom management tips for this unit.</p>
+                    <button class="btn" onclick="alert('Teacher resources section - customize as needed')">View Resources</button>
+                </div>
+
+                <div class="nav-card">
+                    <h3>📊 Progress Tracking</h3>
+                    <p>Monitor student progress, check completed activities, and view assessment results.</p>
+                    <button class="btn" onclick="alert('Progress tracking feature - integrate with your LMS')">Track Progress</button>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🎮</div>
+                    <h4>Jeopardy Game</h4>
+                    <p>Interactive vocabulary game with emotions, personality traits, success vocabulary, and grammar</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🎧</div>
+                    <h4>TED Talk Analysis</h4>
+                    <p>Mark Bezos: "A life lesson from a volunteer firefighter" with comprehension activities</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">📖</div>
+                    <h4>Success Stories</h4>
+                    <p>Biographies of Oprah, Elon Musk, and Malala with critical thinking exercises</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">💬</div>
+                    <h4>Speaking Activities</h4>
+                    <p>Interviews, debates, presentations, and discussions about heroes and influence</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 40px 0;">
+                <h3 style="color: #333; margin-bottom: 20px;">Ready to Begin?</h3>
+                <p style="color: #666; margin-bottom: 30px;">Click the button below to start your 90-minute interactive learning journey</p>
+                <a href="unit 1 final land hub.html" class="btn" style="font-size: 1.2em; padding: 15px 40px;">🚀 Start Unit 1 Now</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Unit 1: Connections & Heroes</strong> • B2 Level English Course</p>
+            <p>Interactive materials designed for engaging classroom learning</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Duration: 90 minutes • Level: Upper-Intermediate (B2)</p>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scrolling and interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click tracking
+            const navCards = document.querySelectorAll('.nav-card');
+            navCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const link = this.querySelector('a');
+                    if (link && link.href) {
+                        window.location.href = link.href;
+                    }
+                });
+            });
+
+            // Add entrance animation
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.8s ease-out';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
